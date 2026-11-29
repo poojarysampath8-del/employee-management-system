@@ -22,6 +22,8 @@ The Employee Management System helps an organization maintain employee details d
 
 [Employee Report](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20213856.png)
 
+### Database Result
+[Database Result](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20220611.png)
 
 ## Technologies Used
 
