@@ -13,7 +13,7 @@ The Employee Management System helps an organization maintain employee details d
 [![Employee Dashboard](screenshots/dashboard.png)](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212707.png)
 
 ### Employee List
-https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212716.png
+[![Employee Dashboard]](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212716.png)
 
 ### Add Employee
 https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212732.png
