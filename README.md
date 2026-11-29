@@ -10,17 +10,17 @@ The Employee Management System helps an organization maintain employee details d
 ## Screenshots
 
 ### Employee Dashboard
-[![Employee Dashboard](screenshots/dashboard.png)](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212707.png)
+[Employee Dashboard](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212707.png)
 
 ### Employee List
-[Employee Record](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212716.png)
+[Employee Record](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20213856.png)
 
 ### Add Employee
 [Add Employee](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212732.png)
 
 ### Employee Reports
 
-[Employee Report](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20212724.png)
+[Employee Report](https://github.com/poojarysampath8-del/employee-management-system/blob/main/screenshots/Screenshot%202026-11-29%20213907.png)
 
 
 ## Technologies Used
