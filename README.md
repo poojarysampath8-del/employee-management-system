@@ -1,3 +1,4 @@
+
 # Employee Management System
 
 A web-based Employee Management System developed using Spring Boot, MySQL, HTML, CSS, Bootstrap, and JavaScript. The application provides employee record management, validation, dashboard statistics, and employee reports.
@@ -5,6 +6,23 @@ A web-based Employee Management System developed using Spring Boot, MySQL, HTML,
 ## Project Overview
 
 The Employee Management System helps an organization maintain employee details digitally. Users can add new employees, view employee records, update information, delete records, and generate reports.
+
+## Screenshots
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/dashboard.png)
+
+### Employee List
+![Employee List](screenshots/employee-list.png)
+
+### Add Employee
+![Add Employee](screenshots/add-employee.png)
+
+### Employee Reports
+![Employee Reports](screenshots/reports.png)
+
+### MySQL Database
+![MySQL Database](screenshots/database.png)
 
 ## Technologies Used
 
@@ -18,7 +36,7 @@ The Employee Management System helps an organization maintain employee details d
 ## Features
 
 - Add new employee records
-- View all employees
+- View all employee records
 - Update employee details
 - Delete employee records
 - Automatic employee ID generation
@@ -37,7 +55,7 @@ The Employee Management System helps an organization maintain employee details d
 | Employee Number | Auto-generated unique ID |
 | Employee Name | Employee's full name |
 | Date of Joining | Employee joining date |
-| Gender | Male, Female, or Other |
+| Gender | Employee gender |
 | Basic Salary | Employee's basic salary |
 
 ## Project Architecture
@@ -50,11 +68,13 @@ The application follows a layered architecture:
 4. **Entity Layer** – Represents employee data in the database.
 5. **Frontend Layer** – HTML, CSS, Bootstrap, and JavaScript.
 
+Architecture flow:
+
+`Frontend → Controller → Service → Repository → MySQL Database`
+
 ## REST API Endpoints
 
-Base URL:
-
-`http://localhost:8080/api/v1/employees`
+### Employee APIs
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -63,9 +83,14 @@ Base URL:
 | GET | `/api/v1/employees/{empNo}` | Get employee by ID |
 | PUT | `/api/v1/employees/{empNo}` | Update employee |
 | DELETE | `/api/v1/employees/{empNo}` | Delete employee |
-| GET | `/api/v1/employees/reports/prefix?letter=S` | Search by name prefix |
-| GET | `/api/v1/employees/reports/experience?years=1` | Experience report |
-| GET | `/api/v1/employees/reports/salary?minSalary=25000` | Salary report |
+
+### Report APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/reports/prefix?letter=S` | Search employees by name prefix |
+| GET | `/reports/experience?years=1` | Filter employees by experience |
+| GET | `/reports/salary?minSalary=25000` | Filter employees by minimum salary |
 
 ## Database Configuration
 
@@ -79,46 +104,73 @@ Create the database in MySQL:
 CREATE DATABASE employee_db;
 ```
 
-The application database configuration is stored in:
+The database configuration is stored in:
 
 `src/main/resources/application.properties`
 
 Configure your MySQL username and password according to your local installation.
 
+**Note:** Do not upload real passwords, API keys, or other secrets to a public repository.
+
 ## How to Run the Project
 
-1. Install Java 17 or later compatible with the project configuration.
-2. Install MySQL and start the MySQL server.
-3. Create the database `employee_db`.
-4. Open the project in Spring Tool Suite.
-5. Configure the database credentials in `application.properties`.
-6. Run the project as a Spring Boot application.
-7. Open the browser and visit:
+### Prerequisites
 
-   `http://localhost:8080`
+- Java 17
+- MySQL Server
+- Maven
+- Spring Tool Suite (STS) or Eclipse
+
+### Steps
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/poojarysampath8-del/employee-management-system.git
+```
+
+2. Open the project in Spring Tool Suite as a Maven project.
+
+3. Start your MySQL server.
+
+4. Create the database:
+
+```sql
+CREATE DATABASE employee_db;
+```
+
+5. Configure your database credentials in `application.properties`.
+
+6. Run the project as a Spring Boot application.
+
+7. Open your browser:
+
+```text
+http://localhost:8080
+```
 
 ## Validation
 
-- Employee name must not be empty.
-- Employee name accepts letters and spaces only in the UI.
+- Employee name cannot be empty.
+- Employee name accepts valid letters and spaces.
 - Date of joining cannot be a future date.
 - Gender must be selected.
 - Salary must be greater than zero.
 - Experience report accepts non-negative whole numbers.
 - Prefix report accepts letters only.
-- Salary report accepts non-negative numeric values.
+- Salary report accepts valid numeric values.
 
-## Frontend
+## Frontend Structure
 
 The frontend is located in:
 
 `src/main/resources/static/`
 
-Files:
-
-- `index.html` – Main web page
-- `style.css` – UI styling and responsive design
-- `script.js` – Frontend logic and API integration
+| File | Description |
+|---|---|
+| `index.html` | Main web page |
+| `style.css` | UI styling and responsive design |
+| `script.js` | Frontend logic and API integration |
 
 ## Future Enhancements
 
@@ -130,5 +182,12 @@ Files:
 - Advanced search and filtering
 
 ## Author
+
+**Sampath Poojary**
+
+- GitHub: [poojarysampath8-del](https://github.com/poojarysampath8-del)
+- LinkedIn: [sampath-poojary-b87671309](https://www.linkedin.com/in/sampath-poojary-b87671309/)
+
+---
 
 Developed as an academic project to demonstrate Java, Spring Boot, REST API development, MySQL database integration, and frontend web development.
