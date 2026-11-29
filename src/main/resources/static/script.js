@@ -131,6 +131,7 @@ document.getElementById("addEmployeeBtn").addEventListener("click", function () 
     document.getElementById("empNo").value = "";
 
     document.getElementById("employeeModalTitle").textContent = "Add Employee";
+	document.getElementById("employeeSubmitBtn").textContent = "Save Employee";
 
     const modal = new bootstrap.Modal(
         document.getElementById("employeeModal")
@@ -256,6 +257,7 @@ async function editEmployee(empNo) {
 
         // Change modal title
         document.getElementById("employeeModalTitle").textContent = "Edit Employee";
+		document.getElementById("employeeSubmitBtn").textContent = "Update Employee";
 
         // Open modal
         const modal = new bootstrap.Modal(
