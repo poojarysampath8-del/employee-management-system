@@ -384,3 +384,23 @@ select:focus-visible {
     }
 
 }
+
+
+/* Clickable Dashboard Cards */
+
+.dashboard-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Highlight the selected dashboard filter */
+
+.dashboard-card.active-filter {
+    border: 2px solid #0d6efd;
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+}

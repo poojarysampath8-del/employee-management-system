@@ -1,5 +1,7 @@
 // Backend API URL
 const API_URL = "/api/v1/employees";
+// Store all employees for dashboard filtering
+let allEmployees = [];
 
 // Load employees when the page opens
 document.addEventListener("DOMContentLoaded", function () {
@@ -39,9 +41,13 @@ async function loadEmployees() {
             throw new Error("Unable to load employees");
         }
 
-        const employees = await response.json();
+		const employees = await response.json();
 
-        displayEmployees(employees);
+		// Store the complete employee list
+		allEmployees = employees;
+
+		// Display all employees initially
+		displayEmployees(allEmployees);
 
     } catch (error) {
 
@@ -113,15 +119,103 @@ function displayEmployees(employees) {
 
     });
 
-    // Update dashboard statistics
-    document.getElementById("totalEmployees").textContent = employees.length;
+    
+	// Update dashboard statistics using the complete employee list
 
-    document.getElementById("maleEmployees").textContent = maleCount;
+	let totalMale = 0;
+	let totalFemale = 0;
 
-    document.getElementById("femaleEmployees").textContent = femaleCount;
+	allEmployees.forEach(function (employee) {
+
+	    if (employee.gender === "Male") {
+	        totalMale++;
+	    }
+
+	    if (employee.gender === "Female") {
+	        totalFemale++;
+	    }
+
+	});
+
+	document.getElementById("totalEmployees").textContent = allEmployees.length;
+
+	document.getElementById("maleEmployees").textContent = totalMale;
+
+	document.getElementById("femaleEmployees").textContent = totalFemale;
+
+}
+// Dashboard card filtering
+
+function filterEmployees(filter) {
+
+    let filteredEmployees;
+
+    if (filter === "all") {
+
+        filteredEmployees = allEmployees;
+
+    } else {
+
+        filteredEmployees = allEmployees.filter(function (employee) {
+            return employee.gender === filter;
+        });
+
+    }
+
+    // Display selected category
+    displayEmployees(filteredEmployees);
+
+    // Highlight the selected dashboard card
+    document.querySelectorAll(".dashboard-card").forEach(function (card) {
+        card.classList.remove("active-filter");
+    });
+
+    const selectedCard = document.querySelector(
+        `[data-filter="${filter}"]`
+    );
+
+    if (selectedCard) {
+        selectedCard.classList.add("active-filter");
+    }
+
+    // Scroll to employee table
+    document.getElementById("employeeTableBody").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
 }
 
+// Total Employees card
+document.getElementById("totalEmployeesCard").addEventListener("click", function () {
+    filterEmployees("all");
+});
+
+// Male Employees card
+document.getElementById("maleEmployeesCard").addEventListener("click", function () {
+    filterEmployees("Male");
+});
+
+// Female Employees card
+document.getElementById("femaleEmployeesCard").addEventListener("click", function () {
+    filterEmployees("Female");
+});
+
+// Support keyboard interaction
+document.querySelectorAll(".dashboard-card").forEach(function (card) {
+
+    card.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+            filterEmployees(card.dataset.filter);
+
+        }
+
+    });
+
+});
 
 // Open Add Employee Form
 document.getElementById("addEmployeeBtn").addEventListener("click", function () {
