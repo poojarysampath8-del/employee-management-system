@@ -3,6 +3,11 @@
 
 A web-based Employee Management System developed using Spring Boot, MySQL, HTML, CSS, Bootstrap, and JavaScript. The application provides employee record management, validation, dashboard statistics, and employee reports.
 
+
+## Live Execution
+
+https://employee-management-system-production-7321745f.up.railway.app/
+
 ## Project Overview
 
 The Employee Management System helps an organization maintain employee details digitally. Users can add new employees, view employee records, update information, delete records, and generate reports.
