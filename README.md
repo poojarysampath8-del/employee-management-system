@@ -189,10 +189,8 @@ The frontend is located in:
 
 ## Author
 
-**Sampath Poojary**
-
-- GitHub: [poojarysampath8-del](https://github.com/poojarysampath8-del)
-- LinkedIn: [sampath-poojary-b87671309](https://www.linkedin.com/in/sampath-poojary-b87671309/)
+Sampath Poojary
+4AL24CS175
 
 ---
 
